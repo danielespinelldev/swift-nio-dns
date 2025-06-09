@@ -1,7 +1,7 @@
 import DNSModels
 import FoundationEssentials
 
-enum Resource: String {
+enum Resources: String {
     case dnsQueryAExampleComPacket = "example.com-a-query-packet"
     case dnsResponseAExampleComPacket = "example.com-a-response-packet"
     case dnsQueryAAAACloudflareComPacket = "cloudflare.com-aaaa-query-packet"
@@ -10,7 +10,7 @@ enum Resource: String {
     case dnsResponseTXTExampleComPacket = "example.com-txt-response-packet"
 
     func buffer() -> DNSBuffer {
-        DNSBuffer(bytes: Resource.data(at: self.rawValue))
+        DNSBuffer(bytes: Resources.data(at: self.rawValue))
     }
 
     private static let fm = FileManager.default
