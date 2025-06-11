@@ -4,9 +4,6 @@ import PackageDescription
 
 let package = Package(
     name: "swift-dns",
-    platforms: [
-        .macOS(.v26)
-    ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-collections.git", from: "1.1.4"),
         .package(url: "https://github.com/apple/swift-nio.git", from: "2.82.1"),
@@ -64,23 +61,7 @@ var settings: [SwiftSetting] {
     ]
 }
 
-// MARK: - Benchmark stuff
-/// Should make all these conditional only for development with an env var or something
-
-package.dependencies.append(
-    .package(url: "https://github.com/ordo-one/package-benchmark.git", from: "1.29.3"),
-)
-
-package.targets += [
-    .executableTarget(
-        name: "DNSParserBenchmarks",
-        dependencies: [
-            "DNSModels",
-            .product(name: "Benchmark", package: "package-benchmark"),
-        ],
-        path: "Benchmarks/DNSParser",
-        plugins: [
-            .plugin(name: "BenchmarkPlugin", package: "package-benchmark")
-        ]
-    )
-]
+/// Linux nightlies don't like "macOS(.v26)"
+#if os(macOS)
+package.platforms = [.macOS(.v26)]
+#endif
